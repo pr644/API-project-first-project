@@ -109,7 +109,6 @@ function speakJoke() {
   }
 }
 
-// Event Listeners
 document.getElementById("joke-btn").addEventListener("click", getJoke);
 document.getElementById("save-btn").addEventListener("click", saveJoke);
 document.getElementById("translate-btn").addEventListener("click", translateJoke);
@@ -161,3 +160,18 @@ document.getElementById("search").addEventListener("input", (e) => {
   let filtered = favorites.filter(joke => joke.toLowerCase().includes(term));
   updateFavorites(filtered);
 });
+
+
+
+const clearHistoryBtn = document.getElementById("clear-history");
+const historyList = document.getElementById("history");
+
+clearHistoryBtn.addEventListener("click", () => {
+  historyList.innerHTML = ""; 
+  localStorage.removeItem("jokeHistory"); 
+});
+
+
+
+
+
